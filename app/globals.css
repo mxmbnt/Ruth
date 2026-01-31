@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #F8F5F1;
+  --card-bg: #FFFFFF;
+  --text-color: #4A4A4A;
+  --accent-color: #BCAAA4;
+  --gold-color: #d7cbb9;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text-color);
+  background: var(--bg-color);
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 lg:px-16 xl:px-24 md:py-24;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto w-full;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-card-hover;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center px-8 py-3 rounded-button font-medium transition-all duration-300 text-sm tracking-wide relative overflow-hidden;
+  }
+
+  .btn-filled {
+    @apply btn-base text-white hover:shadow-lg hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #BCAAA4 0%, #a08d87 50%, #BCAAA4 100%);
+    background-size: 200% 200%;
+  }
+
+  .btn-filled:hover {
+    background-position: 100% 100%;
+  }
+
+  .btn-outline {
+    @apply btn-base border-2 border-taupe text-taupe hover:text-white hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline:hover {
+    background: linear-gradient(135deg, #BCAAA4 0%, #a08d87 100%);
+    border-color: transparent;
+  }
+
+  .btn-gold {
+    @apply btn-base text-charcoal-dark hover:shadow-lg hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #e5dcd0 0%, #d7cbb9 50%, #c4b5a0 100%);
+    background-size: 200% 200%;
+  }
+
+  .btn-gold:hover {
+    background-position: 100% 100%;
+  }
+
+  .btn-dark {
+    @apply btn-base text-white hover:shadow-lg hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #3d3d3d 0%, #2D2D2D 50%, #1a1a1a 100%);
+    background-size: 200% 200%;
+  }
+
+  .btn-dark:hover {
+    background-position: 100% 100%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animation pour le header au scroll */
+.header-scrolled {
+  @apply bg-white/95 backdrop-blur-sm shadow-md;
+}
+
+/* Animation fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 {
+  animation: fadeIn 0.6s ease-out 0.1s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-2 {
+  animation: fadeIn 0.6s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-in-delay-3 {
+  animation: fadeIn 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+/* Scroll animations - applied via JS */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-on-scroll-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll-left.animated {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-on-scroll-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll-right.animated {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.animate-on-scroll-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll-scale.animated {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger delays for children */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
